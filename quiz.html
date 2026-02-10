@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wielki Quiz Wiedzy - DBI 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Dodatkowe style specyficzne dla quizu */
+
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Start</a></li>
+            <li><a href="zagrozenia.html">Zagrożenia</a></li>
+            <li><a href="prywatnosc.html">Prywatność</a></li>
+            <li><a href="edukacja.html">Dla dzieci</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="pomoc.html">Pomoc i Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Wielki Test Bezpieczeństwa</h1>
+        <p>5 pytań, które sprawdzą, czy jesteś gotowy na cyfrowe wyzwania!</p>
+    </header>
+
+    <main>
+        <div class="card" id="q1">
+            <h2>Pytanie 1/5</h2>
+            <p><strong>Logujesz się do banku. Co powinno wzbudzić Twój niepokój?</strong></p>
+            
+            <button class="btn quiz-option" onclick="checkAnswer(1, 'a', this)">A. Adres strony zaczyna się od "https://"</button>
+            <button class="btn quiz-option" onclick="checkAnswer(1, 'b', this)">B. Brak symbolu kłódki przy adresie i błędy językowe na stronie</button>
+            <button class="btn quiz-option" onclick="checkAnswer(1, 'c', this)">C. Konieczność podania loginu i hasła</button>
+
+            <div class="explanation" id="expl-1">
+                <strong>Odpowiedź:</strong> Brak kłódki (szyfrowania) i literówki to klasyczne oznaki fałszywej strony (phishingu). Prawdziwy bank zawsze ma certyfikat bezpieczeństwa.
+            </div>
+        </div>
+
+        <div class="card" id="q2">
+            <h2>Pytanie 2/5</h2>
+            <p><strong>Co to jest uwierzytelnianie dwuskładnikowe (2FA)?</strong></p>
+            
+            <button class="btn quiz-option" onclick="checkAnswer(2, 'a', this)">A. Logowanie się za pomocą dwóch różnych haseł</button>
+            <button class="btn quiz-option" onclick="checkAnswer(2, 'b', this)">B. Konieczność wpisania hasła dwa razy, żeby nie zrobić błędu</button>
+            <button class="btn quiz-option" onclick="checkAnswer(2, 'c', this)">C. Dodatkowe potwierdzenie logowania (np. kodem SMS lub aplikacją) oprócz hasła</button>
+
+            <div class="explanation" id="expl-2">
+                <strong>Odpowiedź:</strong> 2FA to "druga tarcza". Nawet jeśli ktoś ukradnie Twoje hasło, nie zaloguje się bez Twojego telefonu lub klucza bezpieczeństwa.
+            </div>
+        </div>
+
+        <div class="card" id="q3">
+            <h2>Pytanie 3/5</h2>
+            <p><strong>Jesteś w kawiarni i widzisz otwarte Wi-Fi o nazwie "Darmowy_Internet". Co robisz?</strong></p>
+            
+            <button class="btn quiz-option" onclick="checkAnswer(3, 'a', this)">A. Łączę się, ale nie loguję do banku ani ważnych poczt</button>
+            <button class="btn quiz-option" onclick="checkAnswer(3, 'b', this)">B. Łączę się i szybko robię przelew, bo mam mało baterii</button>
+            <button class="btn quiz-option" onclick="checkAnswer(3, 'c', this)">C. To na pewno bezpieczna sieć, bo jest w znanej kawiarni</button>
+
+            <div class="explanation" id="expl-3">
+                <strong>Odpowiedź:</strong> Publiczne sieci bez hasła są łatwe do podsłuchania. Jeśli musisz z nich korzystać, używaj VPN i unikaj wrażliwych operacji.
+            </div>
+        </div>
+
+        <div class="card" id="q4">
+            <h2>Pytanie 4/5</h2>
+            <p><strong>Które z tych haseł jest najsilniejsze (ma największą entropię)?</strong></p>
+            
+            <button class="btn quiz-option" onclick="checkAnswer(4, 'a', this)">A. MojeImie123</button>
+            <button class="btn quiz-option" onclick="checkAnswer(4, 'b', this)">B. K!3lb@sa_Z_Grill4_2026</button>
+            <button class="btn quiz-option" onclick="checkAnswer(4, 'c', this)">C. admin1</button>
+
+            <div class="explanation" id="expl-4">
+                <strong>Odpowiedź:</strong> Hasło B jest długie, zawiera wielkie litery, cyfry i znaki specjalne, a przy tym jest łatwe do zapamiętania dla człowieka (tzw. passphrase).
+            </div>
+        </div>
+
+        <div class="card" id="q5">
+            <h2>Pytanie 5/5</h2>
+            <p><strong>Znajomy wysyła Ci na Messengerze link: "Zobacz, jesteś na tym zdjęciu!". Co robisz?</strong></p>
+            
+            <button class="btn quiz-option" onclick="checkAnswer(5, 'a', this)">A. Klikam natychmiast, jestem ciekaw jak wyszedłem</button>
+            <button class="btn quiz-option" onclick="checkAnswer(5, 'b', this)">B. Pytam znajomego inną drogą (np. SMS), czy to on wysłał, bo wygląda to na wirusa</button>
+            <button class="btn quiz-option" onclick="checkAnswer(5, 'c', this)">C. Przesyłam link innym znajomym</button>
+
+            <div class="explanation" id="expl-5">
+                <strong>Odpowiedź:</strong> To typowy wirus rozsyłany przez przejęte konta. Kliknięcie w link może zainfekować Twoje urządzenie.
+            </div>
+        </div>
+
+        <div class="card" id="final-score-section">
+            <h2 style="font-size: 2.5rem;">Twój wynik: <span id="score-display">0</span>/5</h2>
+            <p id="score-message" style="font-size: 1.2rem; margin: 20px 0;"></p>
+            <button class="btn" onclick="location.reload()">Rozwiąż jeszcze raz ↻</button>
+        </div>
+
+    </main>
+
+    <footer>
+        Dzień Bezpiecznego Internetu (DBI) - Wiktor Chruściel
+    </footer>
+
+    <script>
+        // Konfiguracja poprawnych odpowiedzi
+        const correctAnswers = {
+            1: 'b',
+            2: 'c',
+            3: 'a',
+            4: 'b',
+            5: 'b'
+        };
+
+        let currentScore = 0;
+        let questionsAnswered = 0;
+        const totalQuestions = 5;
+
+        function checkAnswer(questionNum, selectedOption, btnElement) {
+            // Sprawdź czy pytanie nie zostało już rozwiązane (czy przyciski są zablokowane)
+            if (btnElement.parentElement.classList.contains('answered')) return;
+
+            const parentCard = btnElement.parentElement;
+            parentCard.classList.add('answered'); // Oznaczamy pytanie jako rozwiązane
+            
+            const explanation = document.getElementById(`expl-${questionNum}`);
+            const correctOption = correctAnswers[questionNum];
+
+            // Pobierz wszystkie przyciski w tym pytaniu
+            const buttons = parentCard.querySelectorAll('.quiz-option');
+
+            if (selectedOption === correctOption) {
+                // Dobra odpowiedź
+                btnElement.classList.add('correct');
+                currentScore++;
+            } else {
+                // Zła odpowiedź
+                btnElement.classList.add('wrong');
+                // Podświetl prawidłową odpowiedź, żeby użytkownik wiedział
+                buttons.forEach(btn => {
+                    if (btn.getAttribute('onclick').includes(`'${correctOption}'`)) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            // Zablokuj wszystkie przyciski w tym pytaniu (usuń efekt hover i klikalność)
+            buttons.forEach(btn => {
+                btn.style.cursor = 'default';
+                btn.removeAttribute('onclick');
+            });
+
+            // Pokaż wyjaśnienie
+            explanation.style.display = 'block';
+
+            // Zlicz postęp
+            questionsAnswered++;
+
+            // Jeśli to ostatnie pytanie, pokaż wynik po chwili
+            if (questionsAnswered === totalQuestions) {
+                setTimeout(showFinalResult, 1500);
+            }
+        }
+
+        function showFinalResult() {
+            const resultSection = document.getElementById('final-score-section');
+            const scoreDisplay = document.getElementById('score-display');
+            const message = document.getElementById('score-message');
+
+            scoreDisplay.textContent = currentScore;
+
+            if (currentScore === 5) {
+                message.innerHTML = "🏆 <strong>Mistrz Cyberbezpieczeństwa!</strong><br>Możesz uczyć innych.";
+                message.style.color = "#155724";
+            } else if (currentScore >= 3) {
+                message.innerHTML = "🙂 <strong>Całkiem nieźle!</strong><br>Znasz podstawy, ale bądź czujny.";
+                message.style.color = "#856404";
+            } else {
+                message.innerHTML = "⚠️ <strong>Musisz potrenować!</strong><br>Koniecznie przeczytaj dział 'Zagrożenia'.";
+                message.style.color = "#721c24";
+            }
+
+            resultSection.style.display = 'block';
+            
+            // Płynne przewinięcie do wyniku
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

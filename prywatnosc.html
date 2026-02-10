@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Prywatność i Zaawansowany Tester - DBI 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body onload="initTester()">
+    <nav>
+        <ul>
+            <li><a href="index.html">Start</a></li>
+            <li><a href="zagrozenia.html">Zagrożenia</a></li>
+            <li><a href="prywatnosc.html">Prywatność</a></li>
+            <li><a href="edukacja.html">Dla dzieci</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="pomoc.html">Pomoc i Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Twoja Prywatność to Twój Skarb</h1>
+        <p>Wykorzystaj profesjonalne narzędzia do ochrony swoich danych.</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2>Profesjonalny Tester Jakości Hasła</h2>
+            <p>Ten tester sprawdza entropię oraz pomaga w stworzenu twojego bezpieczengo hasła.</p>
+            
+            <input type="text" id="passInput" onkeyup="analyzePassword()" placeholder="Wpisz hasło..." 
+                   style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #ddd; font-family: monospace;">
+            
+            <div class="strength-meter" style="height: 12px; width: 100%; background: #eee; border-radius: 6px; margin-top: 15px; overflow: hidden;">
+                <div id="strengthBar" style="height: 100%; width: 0%; transition: 0.4s; background: #ff4d4d;"></div>
+            </div>
+            
+            <p id="feedbackText" style="font-weight: bold; margin-top: 10px; color: #555;"></p>
+            <p id="entropyScore" style="font-size: 0.85rem; color: #888;"></p>
+        </div>
+
+        <div class="card" style="background: #eef2ff; border-left: 5px solid var(--primary);">
+    <h3>💡 Co to są bity entropii?</h3>
+    <p>To matematyczna miara tego, jak trudne do odgadnięcia jest Twoje hasło dla komputera (algorytmu).</p>
+    <ul>
+        <li><strong>Niska entropia:</strong> Hasło jest krótkie lub przewidywalne (np. <i>"kuba12"</i>).</li>
+        <li><strong>Wysoka entropia:</strong> Hasło jest długie i skomplikowane (np. <i>"7#fG9!vL2pQ*zR"</i>).</li>
+    </ul>
+    <p><small>Pamiętaj: Każdy dodatkowy bit entropii sprawia, że Twoje hasło jest 2x trudniejsze do złamania!</small></p>
+</div>
+
+        <div class="card">
+            <h2>Generator bezpiecznych haseł</h2>
+            <button class="btn" onclick="calculatePasswordStrength()">Stwórz silne hasło</button>
+            <p id="pass-result" style="font-family: monospace; font-size: 1.2rem; font-weight: bold; color: var(--primary); margin-top: 15px; text-align: center; border: 1px dashed var(--primary); padding: 10px; border-radius: 8px;"></p>
+        </div>
+
+
+        <script>
+function calculatePasswordStrength() {
+    const lowercase = "abcdefghijklmnopqrstuvwxyz";
+    const uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const digits = "0123456789";
+    const special = "!@#$%^&*()_+[]{}<>?,.";
+
+    const allChars = lowercase + uppercase + digits + special;
+    const passwordLength = 12;
+
+    let password = "";
+
+    // Gwarancja spełnienia wymagań
+    password += lowercase[Math.floor(Math.random() * lowercase.length)];
+    password += uppercase[Math.floor(Math.random() * uppercase.length)];
+    password += digits[Math.floor(Math.random() * digits.length)];
+    password += special[Math.floor(Math.random() * special.length)];
+
+    // Reszta znaków losowa
+    for (let i = password.length; i < passwordLength; i++) {
+        password += allChars[Math.floor(Math.random() * allChars.length)];
+    }
+
+    // Tasowanie znaków (żeby nie było schematu)
+    password = password.split('').sort(() => Math.random() - 0.5).join('');
+
+    document.getElementById("pass-result").textContent = password;
+}
+</script>
+
+
+        <div class="card">
+            <h2>Media Społecznościowe</h2>
+            <p>Uważaj, co publikujesz. Adres szkoły, numer telefonu czy zdjęcia z wakacji to cenne informacje dla przestępców.</p>
+            <ul>
+                <li>Ustaw profil jako prywatny.</li>
+                <li>Włącz dwuskładnikowe uwierzytelnianie (2FA).</li>
+                <li>Nie akceptuj zaproszeń od osób, których nie znasz.</li>
+            </ul>
+        </div>
+        
+    </main>
+
+    <footer>
+        Dzień Bezpiecznego Internetu (DBI) - Wiktor Chruściel
+    </footer>
+
+    
+
+<script>
+function analyzePassword() {
+    const password = document.getElementById("passInput").value;
+    const bar = document.getElementById("strengthBar");
+    const feedback = document.getElementById("feedbackText");
+    const entropyText = document.getElementById("entropyScore");
+
+    if (password.length === 0) {
+        bar.style.width = "0%";
+        bar.style.background = "#ff4d4d";
+        feedback.textContent = "";
+        entropyText.textContent = "";
+        return;
+    }
+
+    let charset = 0;
+    if (/[a-z]/.test(password)) charset += 26;
+    if (/[A-Z]/.test(password)) charset += 26;
+    if (/[0-9]/.test(password)) charset += 10;
+    if (/[^a-zA-Z0-9]/.test(password)) charset += 32;
+
+    const entropy = Math.round(password.length * Math.log2(charset));
+    entropyText.textContent = `Entropia: ${entropy} bitów`;
+
+    let strength = 0;
+    let color = "#ff4d4d";
+    let text = "Bardzo słabe hasło";
+
+    if (entropy >= 60) {
+        strength = 100;
+        color = "#22c55e";
+        text = "Bardzo silne hasło 💪";
+    } else if (entropy >= 45) {
+        strength = 75;
+        color = "#4ade80";
+        text = "Silne hasło";
+    } else if (entropy >= 30) {
+        strength = 50;
+        color = "#facc15";
+        text = "Średnie hasło";
+    } else if (entropy >= 20) {
+        strength = 25;
+        color = "#fb923c";
+        text = "Słabe hasło";
+    }
+
+    bar.style.width = strength + "%";
+    bar.style.background = color;
+    feedback.textContent = text;
+}
+
+function initTester() {
+    analyzePassword();
+}
+</script>
+
+</body>
+</html>

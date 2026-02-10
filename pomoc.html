@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Pomoc i Kontakt - DBI 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Start</a></li>
+            <li><a href="zagrozenia.html">Zagrożenia</a>
+            <li><a href="prywatnosc.html">Prywatność</a></li>
+            <li><a href="edukacja.html">Dla dzieci</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="pomoc.html">Pomoc i Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Pomoc i Wsparcie</h1>
+        <p>Co zrobić, gdy coś pójdzie nie tak? Nie panikuj, działaj!</p>
+    </header>
+
+    <main>
+        <div class="card" style="border-left: 8px solid var(--danger);">
+            <h2>Plan Ratunkowy</h2>
+            <p>Jeśli padłeś ofiarą oszustwa:</p>
+            <ol>
+                <li>Odłącz zainfekowane urządzenie od sieci.</li>
+                <li>Zmień hasła do najważniejszych kont (e-mail, bank).</li>
+                <li>Zgłoś incydent na stronie <strong>incydent.cert.pl</strong>.</li>
+                <li>Jeśli doszło do kradzieży pieniędzy – zgłoś to na Policję.</li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <h2>Kontakt z autorem</h2>
+            <p>Masz pytania dotyczące bezpieczeństwa w sieci? Napisz do nas!</p>
+            <form id="contactForm">
+                <input type="text" placeholder="Imię" required style="width:100%; padding:12px; margin-bottom:10px; border-radius:8px; border:1px solid #ddd;">
+                <input type="email" placeholder="Twój e-mail" required style="width:100%; padding:12px; margin-bottom:10px; border-radius:8px; border:1px solid #ddd;">
+                <textarea placeholder="W czym możemy pomóc?" style="width:100%; padding:12px; border-radius:8px; border:1px solid #ddd; height:100px;"></textarea>
+                <button type="submit" class="btn" style="margin-top: 10px; width: 100%;">Wyślij zgłoszenie</button>
+            </form>
+        </div>
+    </main>
+
+
+        <footer>
+        Dzień Bezpiecznego Internetu (DBI) - Wiktor Chruściel
+    </footer>
+
+    <script>
+        // SKRYPT 4: Obsługa formularza (prosta symulacja)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Twoje zgłoszenie zostało wysłane do zespołu bezpieczeństwa!');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
